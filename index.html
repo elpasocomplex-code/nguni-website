@@ -147,8 +147,30 @@ a{color:inherit;text-decoration:none}
   border:none;
   display:block;
 }
+
+/* MOBILE FALLBACK - hidden on desktop, shown on mobile */
+.doc-mobile-fallback{
+  display:none;
+}
+
 @media (max-width:800px){
-  .doc-viewer{height:480px;}
+  .doc-viewer{display:none;}
+  .doc-mobile-fallback{
+    display:block;
+    text-align:center;
+    padding:30px 20px;
+    background:#f9f8f6;
+    border:1px dashed #c5a059;
+    border-radius:8px;
+    margin-top:12px;
+  }
+  .doc-mobile-fallback p{
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:14px;
+    color:#666;
+    margin-bottom:15px;
+    line-height:1.6;
+  }
 }
 
 /* TEACHING COURSES */
@@ -361,6 +383,8 @@ footer a{color:#c5a059}
     <div class="pub-item">
       <div class="pub-title">MA Dissertation</div>
       <div class="pub-meta">Read Online Only</div>
+      
+      <!-- Desktop: embedded viewer -->
       <div class="doc-viewer">
         <iframe
           src="MA_Dessertation.pdf#toolbar=0&navpanes=0&scrollbar=1"
@@ -368,17 +392,31 @@ footer a{color:#c5a059}
           loading="lazy">
         </iframe>
       </div>
+      
+      <!-- Mobile: fallback button -->
+      <div class="doc-mobile-fallback">
+        <p>For the best reading experience on mobile, open the document in a new tab.</p>
+        <a href="MA_Dessertation.pdf" target="_blank" class="btn btn-gold">Read MA Dissertation</a>
+      </div>
     </div>
 
     <div class="pub-item">
       <div class="pub-title">PhD Thesis</div>
       <div class="pub-meta">Read Online Only</div>
+      
+      <!-- Desktop: embedded viewer -->
       <div class="doc-viewer">
         <iframe
           src="Dr_Nguni_PhD.pdf#toolbar=0&navpanes=0&scrollbar=1"
           title="PhD Thesis — Mackeus Nguni"
           loading="lazy">
         </iframe>
+      </div>
+      
+      <!-- Mobile: fallback button -->
+      <div class="doc-mobile-fallback">
+        <p>For the best reading experience on mobile, open the document in a new tab.</p>
+        <a href="Dr_Nguni_PhD.pdf" target="_blank" class="btn btn-gold">Read PhD Thesis</a>
       </div>
     </div>
 
