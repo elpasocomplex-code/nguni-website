@@ -39,32 +39,38 @@ a{color:inherit;text-decoration:none}
   overflow:hidden;
 }
 
-/* Blurry photo layer */
+/* Blurry photo layer - now more visible */
 .hero::before{
   content:"";
   position:absolute;
   inset:0;
   background-image:url('https://res.cloudinary.com/kqymjysn/image/upload/w_1400,q_auto,f_auto/v1794498581/D64D143A-9051-4BF4-AB89-72792A9904E7.png');
   background-size:cover;
-  background-position:center top;
-  filter:blur(8px);
-  transform:scale(1.1);
-  opacity:0.55;
+  background-position:center 20%;
+  filter:blur(4px);
+  transform:scale(1.08);
+  opacity:0.9;
   z-index:0;
 }
 
-/* Dark navy overlay so text stays readable */
+/* Lighter navy overlay + vignette so text stays readable */
 .hero::after{
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(180deg, rgba(10,17,40,0.75) 0%, rgba(10,17,40,0.88) 100%);
+  background:
+    linear-gradient(90deg, rgba(10,17,40,0.92) 0%, rgba(10,17,40,0.60) 45%, rgba(10,17,40,0.35) 100%),
+    linear-gradient(180deg, rgba(10,17,40,0.20) 0%, rgba(10,17,40,0.55) 100%);
   z-index:1;
 }
 
 .hero-inner{max-width:1000px;margin:0 auto;position:relative;z-index:2}
-.hero h1{font-size:68px; line-height:1.1; color:#fff; margin-bottom:20px; font-weight:900; letter-spacing:-1px;}
-.hero-meta{display:flex;gap:30px;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#c7cfdb;flex-wrap:wrap}
+.hero h1{
+  font-size:68px; line-height:1.1; color:#fff; margin-bottom:20px;
+  font-weight:900; letter-spacing:-1px;
+  text-shadow:0 2px 20px rgba(0,0,0,0.55);
+}
+.hero-meta{display:flex;gap:30px;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#dbe2ec;flex-wrap:wrap}
 .hero-tagline{
   font-family:Georgia,'Times New Roman',serif;
   font-style:italic;
@@ -73,6 +79,7 @@ a{color:inherit;text-decoration:none}
   margin-top:18px;
   max-width:720px;
   line-height:1.6;
+  text-shadow:0 2px 14px rgba(0,0,0,0.6);
 }
 
 /* QUICK NAVIGATION CARDS (6 Cards) */
